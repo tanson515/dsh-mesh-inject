@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Mesh session inject",
+    "description": "Posts a message into a DSH session by id, including desktop sessions that the headless CLI cannot resume.",
+    "detail": "docs/DETAIL.md"
+  }
+}

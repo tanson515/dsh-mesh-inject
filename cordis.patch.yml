@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-mesh-inject
+      name: 'dsh-mesh-inject'
+      config: {}
