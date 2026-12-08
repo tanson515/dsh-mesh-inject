@@ -25,5 +25,5 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('locale/zh.json','utf8')); console.log('locale/zh.json ok')"
       - name: Bundle declares patch
         run: |
-          grep -q 'dsh.bundle.patch' package.json
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));if(!p.dsh||!p.dsh.bundle||!p.dsh.bundle.patch)throw new Error('missing dsh.bundle.patch');console.log('bundle patch ok')"
           test -f cordis.patch.yml
