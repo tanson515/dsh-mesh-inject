@@ -9,7 +9,7 @@
  *   POST /dsh-mesh/inject
  *   { "sessionId": "session-…", "message": "…", "mode": "queue" | "steer",
  *     "wait": true, "timeoutMs": 300000 }
- *   返回 { ok, requestId, sessionId, mode, text, waitTimeout, waitError }
+ *   返回 { ok, requestId, sessionId, mode, result, text, waitTimeout, waitError }
  *   `wait` 为真时：投递后等该会话跑完这一轮，把最后一条助手回复放进 `text`。
  *
  * 安全：路由挂在 DSH 自己的回环 Web 服务上（默认 127.0.0.1），不监听公网。

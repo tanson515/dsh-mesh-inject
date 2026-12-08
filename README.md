@@ -42,7 +42,7 @@ content-type: application/json
 | `message` | 投递的文本 |
 | `mode` | `queue`（默认，排队到下一条用户消息）或 `steer`（插话） |
 | `wait` | 为真时等这一轮跑完，把最后一条助手回复放进 `text` |
-| `timeoutMs` | `wait` 的超时，默认 300000 |
+| `timeoutMs` | `wait` 的超时，默认 300000，夹取范围 1000–3600000 |
 
 成功返回：
 
@@ -60,6 +60,8 @@ content-type: application/json
 ```
 
 等待超时仍算投递成功：`text` 为空、`waitTimeout: true`、`waitError` 说明原因。
+
+`wait` 的匹配按投递内容**严格相等**：短时间内重复投递同一段文本时，会匹配到最后一条；需要区分请给每条消息加唯一前缀。
 
 ## 只读调试端点
 

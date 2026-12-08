@@ -24,7 +24,7 @@ content-type: application/json
 ```
 
 `mode` 可选 `queue`（默认，排队到下一条用户消息）或 `steer`（插话，打断当前轮）。
-`wait` 为真时，投递后等该会话把这一轮跑完，把最后一条助手回复放进 `text`；`timeoutMs` 默认 300000。
+`wait` 为真时，投递后等该会话把这一轮跑完，把最后一条助手回复放进 `text`；`timeoutMs` 默认 300000，夹取范围 1000–3600000。
 
 成功返回：
 
