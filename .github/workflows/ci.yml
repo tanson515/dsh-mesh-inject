@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        run: node --check index.js
+      - name: Validate JSON manifests
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('package.json ok')"
+          node -e "JSON.parse(require('fs').readFileSync('locale/en.json','utf8')); console.log('locale/en.json ok')"
+          node -e "JSON.parse(require('fs').readFileSync('locale/zh.json','utf8')); console.log('locale/zh.json ok')"
+      - name: Bundle declares patch
+        run: |
+          grep -q 'dsh.bundle.patch' package.json
+          test -f cordis.patch.yml
