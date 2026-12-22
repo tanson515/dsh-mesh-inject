@@ -12,7 +12,8 @@
  *   返回 { ok, requestId, sessionId, mode, result, text, waitTimeout, waitError }
  *   `wait` 为真时：投递后等该会话跑完这一轮，把最后一条助手回复放进 `text`。
  *
- * 安全：路由挂在 DSH 自己的回环 Web 服务上（默认 127.0.0.1），不监听公网。
+ * 安全：路由挂在 DSH 自己的回环 Web 服务上（默认 127.0.0.1），由 DSH
+ * WebServer 的 auth:'required' 准入拦住未认证请求，并只允许 owner Peer。
  */
 
 const PATH = '/dsh-mesh/inject'
@@ -28,6 +29,12 @@ function sendJson(res, status, payload) {
     'cache-control': 'no-store',
   })
   res.end(body)
+}
+
+function rejectNonOwner(res, peer) {
+  if (peer?.principal?.kind === 'owner') return false
+  sendJson(res, 403, { error: 'forbidden' })
+  return true
 }
 
 function readBody(req) {
@@ -134,7 +141,9 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'exact',
         path: '/dsh-mesh/session-tail',
-        async handler(req, res) {
+        auth: 'required',
+        async handler(req, res, peer) {
+          if (rejectNonOwner(res, peer)) return
           try {
             const url = new URL(req.url, 'http://127.0.0.1')
             const sessionId = String(url.searchParams.get('sessionId') || '').trim()
@@ -176,7 +185,9 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'exact',
         path: PATH,
-        async handler(req, res) {
+        auth: 'required',
+        async handler(req, res, peer) {
+          if (rejectNonOwner(res, peer)) return
           if (req.method !== 'POST') {
             res.writeHead(405, { allow: 'POST' })
             res.end()

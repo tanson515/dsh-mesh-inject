@@ -59,3 +59,4 @@ GET /dsh-mesh/session-tail?sessionId=session-…&limit=8
   且其后有 assistant 回复。队列里排着别人的消息时不会误取上一轮结果。
 - 会话必须存在；不存在的 id 会返回 500。
 - 路由跟随 DSH 的 Web 服务，仅本机回环可达。
+- 需要 DSH `>= 0.2.3`；路由使用 `auth: 'required'` 并只允许 owner Peer，未认证调用返回 401/403。

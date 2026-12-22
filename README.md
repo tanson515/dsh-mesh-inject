@@ -18,6 +18,20 @@ DSH 的会话绑定 agent preset：
 
 ## 安装
 
+需要 DSH `>= 0.2.3`。
+
+从 npm 或插件市场（Discover / dshmarket）安装：
+
+```sh
+dsh plugin add dsh-mesh-inject
+```
+
+或从 GitHub 安装：
+
+```sh
+dsh plugin add github:tanson515/dsh-mesh-inject
+```
+
 在 DSH 里安装本地目录：**设置 → 插件 → 添加插件**，选择本仓库目录；
 或由 agent 用 `plugin_manager install_bundle` 指向该目录。安装后插件行显示「Mesh 会话投递」。
 
@@ -80,8 +94,9 @@ GET /dsh-mesh/session-tail?sessionId=session-…&limit=8
 
 ## 安全
 
+- 需要 DSH `>= 0.2.3`：路由声明 `auth: 'required'`，由 DSH WebServer 的准入检查拦截未认证请求，并在 handler 中只允许 owner Peer
 - 路由跟随 DSH 的 Web 服务，默认只听 `127.0.0.1`
-- 不做鉴权：跨机暴露前请自行加反代/鉴权
+- 不做额外应用层 token：外部 agent-mesh 调用需要携带已认证的 DSH 会话凭据（否则返回 401/403）；跨机暴露前请自行加 TLS/反代和鉴权
 
 ## License
 

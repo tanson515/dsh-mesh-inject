@@ -1,9 +1,28 @@
 {
   "name": "dsh-mesh-inject",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.1.0",
   "description": "POST /dsh-mesh/inject: lets another local agent post a message into a DSH session by id, including desktop sessions that the headless CLI cannot resume.",
   "type": "module",
+  "license": "MIT",
+  "author": "tanson515",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanson515/dsh-mesh-inject.git"
+  },
+  "homepage": "https://github.com/tanson515/dsh-mesh-inject#readme",
+  "bugs": {
+    "url": "https://github.com/tanson515/dsh-mesh-inject/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "agent-mesh",
+    "session"
+  ],
+  "engines": {
+    "dsh": ">=0.2.3"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -14,7 +33,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "CHANGELOG.md"
   ],
   "dsh": {
     "bundle": {
